@@ -295,19 +295,22 @@ describe('publication method (bench/manifest-pub.json)', () => {
     expect(methodOf(undefined).name).toBe('v2');
   });
 
-  it('the installed packages are the ones each method names: papaparse 5.7.0 for v2, 5.7.1 for publication and the tests', () => {
+  it('the installed packages are the ones each method names: papaparse 5.7.0 for v2, 5.7.1 for publication, 5.7.2 for the tests', () => {
     const v2Method = readMethod('v2');
     const pub = readMethod('pub');
     expect(installedVersions(manifest, v2Method.installedAs)).toEqual(manifest.competitors);
     expect(installedVersions(pub.manifest, pub.installedAs)).toEqual(pub.manifest.competitors);
     expect(installedVersions(manifest, v2Method.installedAs).papaparse).toBe('5.7.0');
     expect(installedVersions(pub.manifest, pub.installedAs).papaparse).toBe('5.7.1');
-    // The root holds the tests' papaparse, 5.7.1: v2 and v1 runs need their copies or refuse.
-    expect(installedVersions(manifest).papaparse).toBe('5.7.1');
-    verifyCopyPackages(pub.manifest, [ROOT]);
+    // The root holds the tests' papaparse, 5.7.2: publication, v2 and v1 runs need their copies
+    // or refuse.
+    expect(installedVersions(manifest).papaparse).toBe('5.7.2');
+    expect(() => {
+      verifyCopyPackages(pub.manifest, [ROOT]);
+    }).toThrow(/holds papaparse 5\.7\.2 \(manifest: 5\.7\.1\); run npm ci$/);
     expect(() => {
       verifyCopyPackages(manifest, [ROOT]);
-    }).toThrow(/holds papaparse 5\.7\.1 \(manifest: 5\.7\.0\); run npm ci$/);
+    }).toThrow(/holds papaparse 5\.7\.2 \(manifest: 5\.7\.0\); run npm ci$/);
   });
 });
 

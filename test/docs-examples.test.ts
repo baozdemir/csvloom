@@ -75,10 +75,10 @@ describe('examples/docs', () => {
 
   // The migration guide's first claim: for a synchronous parse or unparse of a string, the import
   // is the only change. The same file, importing the pinned Papa Parse itself, prints the same.
-  it('papa.mjs prints the same output when it imports papaparse 5.7.1', () => {
+  it('papa.mjs prints the same output when it imports papaparse 5.7.2', () => {
     expect(JSON.parse(read('node_modules/papaparse/package.json'))).toHaveProperty(
       'version',
-      '5.7.1',
+      '5.7.2',
     );
     const swapped = source('papa').replace("from 'csvloom/papa';", "from 'papaparse';");
     expect(swapped).not.toContain("from 'csvloom");

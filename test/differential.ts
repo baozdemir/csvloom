@@ -13,7 +13,7 @@ import type {
 } from '../src/types.ts';
 import { unparse } from '../src/unparse.ts';
 
-// Compares csvloom with Papa Parse 5.7.1 on the same input, for test/compatibility.test.ts and
+// Compares csvloom with Papa Parse 5.7.2 on the same input, for test/compatibility.test.ts and
 // longer fuzz runs. Equality: data by strict deep equality plus record key order, errors and meta
 // exactly.
 

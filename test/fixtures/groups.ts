@@ -1,7 +1,7 @@
 import type Papa from 'papaparse';
 
 // Small correctness fixtures, in groups. Each expected value is what
-// csvloom/papa returns: Papa Parse 5.7.1 behavior unless an
+// csvloom/papa returns: Papa Parse 5.7.2 behavior unless an
 // exception applies (those live in test/papa-deviations.test.ts).
 // Streaming-only items (UTF-8 and CRLF split across chunks) are covered by the
 // S1 edge matrix in test/adapter-edges.ts; surrogate splits across string

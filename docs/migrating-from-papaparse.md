@@ -2,7 +2,7 @@
 
 ## Read this first: what one line changes, and what it does not
 
-The reference is Papa Parse 5.7.1. Everything below is about that version.
+The reference is Papa Parse 5.7.2. Everything below is about that version.
 
 **Changing the import is the whole migration** when your code does only this:
 
@@ -29,7 +29,7 @@ The reference is Papa Parse 5.7.1. Everything below is about that version.
 **In TypeScript the same synchronous code compiles after the import change**, with the exceptions at the end of this list. `csvloom/papa` has its own types, declared as `@types/papaparse` 5.5.2 declares Papa's:
 
 - `Papa.parse<Row>(text, config)` returns a `ParseResult<Row>`, so `result.data` is `Row[]`. Without a type argument the row type comes from an annotation (`const result: Papa.ParseResult<Row> = Papa.parse(…)`) or from a config variable typed `ParseConfig<Row>`; otherwise the rows are `unknown`. As with Papa, the type is what you state: nothing checks the rows against it.
-- `ParseResult`, `ParseConfig`, `ParseError`, `ParseMeta` and `UnparseConfig` are exported by name and are on the default import (`Papa.ParseResult<Row>`). `ParseError` is the declaration of `@types/papaparse`. `ParseMeta` differs from `@types/papaparse`'s in one place: `renamedHeaders` can be `null`, which is what Papa Parse 5.7.1 itself returns when no header was renamed. `ParseResult` has the shape of `@types/papaparse`'s and holds that `ParseMeta`.
+- `ParseResult`, `ParseConfig`, `ParseError`, `ParseMeta` and `UnparseConfig` are exported by name and are on the default import (`Papa.ParseResult<Row>`). `ParseError` is the declaration of `@types/papaparse`. `ParseMeta` differs from `@types/papaparse`'s in one place: `renamedHeaders` can be `null`, which is what Papa Parse 5.7.2 itself returns when no header was renamed. `ParseResult` has the shape of `@types/papaparse`'s and holds that `ParseMeta`.
 - An unsupported option is a compile error: `step`, `complete`, `worker: true` and the others of the table above are typed as their inactive values, so the compiler lists what has to be rewritten.
 - Not declared, because what they type is not there: `ParseStepResult`, `Parser`, `LocalFile`, `ParseWorkerConfig`, `ParseLocalConfig` and `ParseRemoteConfig`.
 - `Papa.unparse` takes no type argument: write `Papa.unparse(rows)`, not `Papa.unparse<Row>(rows)`. It takes `{ fields, data }` as before, but the type name `UnparseObject` is not declared. A `quotes` function receives its value as `unknown`, not `any`.
@@ -62,9 +62,9 @@ This file prints the same output with its first line changed back to `import Pap
 
 In CommonJS, `const Papa = require('csvloom/papa')` returns the same frozen object, as `require('papaparse')` returns Papa (check 2 of `npm run test:package` runs that line against the packed package).
 
-What the entry promises: for the same string and config it returns what Papa Parse 5.7.1 returns. The config is read as Papa reads it: a value of another type is coerced or replaced by the default as Papa does, and an unknown key is ignored. The error types, codes and messages in `errors` are Papa's. That includes the behavior you may not expect from either library: a final line break gives one more record, `['']` (D2-e), and `preview` counts lines or records depending on the input (D2-g).
+What the entry promises: for the same string and config it returns what Papa Parse 5.7.2 returns. The config is read as Papa reads it: a value of another type is coerced or replaced by the default as Papa does, and an unknown key is ignored. The error types, codes and messages in `errors` are Papa's. That includes the behavior you may not expect from either library: a final line break gives one more record, `['']` (D2-e), and `preview` counts lines or records depending on the input (D2-g).
 
-### Where `csvloom/papa` differs from Papa Parse 5.7.1, on purpose
+### Where `csvloom/papa` differs from Papa Parse 5.7.2, on purpose
 
 Each row is an id in [docs/compatibility.md](compatibility.md), with its reason and its test.
 
@@ -74,8 +74,7 @@ Each row is an id in [docs/compatibility.md](compatibility.md), with its reason 
 | D2-b | Duplicate header names are renamed and reported in `meta.renamedHeaders`, without a `console.warn`.                                                                |
 | D2-c | A column named `__proto__` is kept, as an ordinary property of each row.                                                                                           |
 | D2-d | `dynamicTyping` also converts columns named like `Object.prototype` members (`constructor`, `toString`, …).                                                        |
-| D2-i | `escapeFormulae: true` in `unparse` also prefixes a risky value that holds a line break (for example `"=1\n2"`), which Papa Parse 5.7.1 quotes without the prefix. |
-| P3-a | An empty delimiter from a delimiter function or in `delimitersToGuess` throws a `TypeError`.                                                                       |
+| D2-i | `escapeFormulae: true` in `unparse` also prefixes a risky value that holds a line break (for example `"=1\n2"`), which Papa Parse 5.7.2 quotes without the prefix. |
 | P3-b | A negative `preview` throws a `TypeError`; so does a truthy `preview` whose number is 0 or fractional.                                                             |
 | P3-c | A `\r` or `\n` inside a delimiter or a comment marker throws a `TypeError`.                                                                                        |
 | D3   | The features in the table at the top throw `UnsupportedFeatureError`.                                                                                              |
@@ -196,13 +195,14 @@ console.log(JSON.stringify(saved)); // what complete did: the loop has ended
 
 ## Papa Parse versions
 
-- The tests compare with Papa Parse 5.7.1 (2026-11-11, npm's latest), the version this guide describes, and run Papa's own 5.7.1 test cases.
-- `csvloom/papa` follows 5.7.1's `unparse`: an empty array with `columns` writes their header, a record that holds only `null` or `undefined` is left out under `skipEmptyLines: true`, and `escapeFormulae` follows 5.7.1 for arrays and objects.
+- The tests compare with Papa Parse 5.7.2 (2026-12-14, npm's latest), the version this guide describes, and run Papa's own 5.7.2 test cases.
+- `csvloom/papa` follows 5.7.2's `unparse`, which is 5.7.1's: an empty array with `columns` writes their header, a record that holds only `null` or `undefined` is left out under `skipEmptyLines: true`, and `escapeFormulae` follows 5.7.1 for arrays and objects.
+- `csvloom/papa` follows 5.7.2 for an empty delimiter from a delimiter function or in `delimitersToGuess`: it reads it as `,`, where csvloom 0.1.1 threw a `TypeError` (P3-a).
 
 ## Checklist
 
 1. Search your code for `Papa.parse(` and sort each call by the table at the top: a string with a used return value, or anything else.
-2. Change the import to `csvloom/papa` and run your tests. An `UnsupportedFeatureError` names an option that needs the rewrite; a `TypeError` about a delimiter or `preview` is P3-a, P3-b or P3-c.
+2. Change the import to `csvloom/papa` and run your tests. An `UnsupportedFeatureError` names an option that needs the rewrite; a `TypeError` about a delimiter or `preview` is P3-b or P3-c.
 3. In TypeScript, fix what the compiler lists: an unsupported option, or one of the type names that `csvloom/papa` does not declare (the list is at the top).
 4. Rewrite file, URL and callback code with `parseStream`.
 5. Optionally move to the main entry, and check every `unparse` call for the formula default first.

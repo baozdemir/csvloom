@@ -1,6 +1,6 @@
 # csvloom
 
-> csvloom is a CSV parser and writer for JavaScript and TypeScript: ESM and CommonJS, types included, no dependencies, no `eval`, tested on Node 22, 24 and 26. For a string it returns what Papa Parse 5.7.1 returns, and it is faster than Papa Parse on every published `parse` and `parseStream` case. It adds `parseStream` for files and HTTP bodies, and it escapes spreadsheet formulas when it writes.
+> csvloom is a CSV parser and writer for JavaScript and TypeScript: ESM and CommonJS, types included, no dependencies, no `eval`, tested on Node 22, 24 and 26. For a string it returns what Papa Parse 5.7.2 returns, and it is faster than Papa Parse on every published `parse` and `parseStream` case. It adds `parseStream` for files and HTTP bodies, and it escapes spreadsheet formulas when it writes.
 
 ```sh
 npm install csvloom
@@ -117,7 +117,7 @@ Too few fields: expected 3 fields but parsed 2 [TooFewFields] at line 4, column 
 - [Migrating from Papa Parse](https://raw.githubusercontent.com/baozdemir/csvloom/main/docs/migrating-from-papaparse.md): what one import changes and what needs a rewrite
 - [Streaming](https://raw.githubusercontent.com/baozdemir/csvloom/main/docs/streaming.md): `parseStream`, its batch, cancelling, untrusted input, memory, eleven recipes
 - [Features](https://raw.githubusercontent.com/baozdemir/csvloom/main/docs/features.md): detection, positions, repair, Excel output, row validation, formula escaping
-- [Compatibility](https://raw.githubusercontent.com/baozdemir/csvloom/main/docs/compatibility.md): every difference from Papa Parse 5.7.1 by id, and the support matrix
+- [Compatibility](https://raw.githubusercontent.com/baozdemir/csvloom/main/docs/compatibility.md): every difference from Papa Parse 5.7.2 by id, and the support matrix
 
 ## Optional
 

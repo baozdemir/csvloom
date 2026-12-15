@@ -49,7 +49,7 @@ export interface ParseConfig {
    * Defaults to quoteChar: a doubled quote inside a quoted field is one quote.
    * Otherwise a quote right after a one-unit escapeChar does not close the
    * field, and each escapeChar + quoteChar pair in a closed field becomes one
-   * quote (as in Papa Parse 5.7.1).
+   * quote (as in Papa Parse 5.7.2).
    */
   escapeChar?: string;
   /**
@@ -75,7 +75,7 @@ export interface ParseConfig {
   skipEmptyLines?: boolean | 'greedy';
   /**
    * Records to return, the header record not counted; 0 (the default) means
-   * all. Counted as Papa Parse 5.7.1 does: when the text has no quoteChar, or
+   * all. Counted as Papa Parse 5.7.2 does: when the text has no quoteChar, or
    * with fastMode: true, every line counts, comment lines included, and the
    * parse ends after the first record on line `preview` or later; otherwise
    * only records count, and only one that ends in a line break ends the parse.
@@ -101,7 +101,7 @@ export interface ParseConfig {
    */
   transformHeader?: (header: string, index: number) => string;
   /**
-   * Converts the fields it names (see DynamicTyping) as Papa Parse 5.7.1 does,
+   * Converts the fields it names (see DynamicTyping) as Papa Parse 5.7.2 does,
    * in this order: 'true' and 'TRUE' become true, 'false' and 'FALSE' false; a
    * decimal number with an optional exponent and surrounding whitespace that
    * parseFloat reads strictly between -2^53 and 2^53 becomes that number; an
@@ -115,7 +115,7 @@ export interface ParseConfig {
    * with the value and the field: the column index without header, the header
    * name with header (__parsed_extra for extra fields). Not called for the
    * header record or for records skipEmptyLines removes. Its result is used as
-   * returned; dynamicTyping then reads a non-string as Papa Parse 5.7.1 does
+   * returned; dynamicTyping then reads a non-string as Papa Parse 5.7.2 does
    * (for example -0 becomes 0, and a Symbol throws a TypeError). What it throws
    * propagates out of parse.
    */
@@ -232,7 +232,7 @@ export interface ParseResult<Row, Field = string> {
 }
 
 /**
- * What unparse serializes, as Papa Parse 5.7.1 reads it: a string is parsed as
+ * What unparse serializes, as Papa Parse 5.7.2 reads it: a string is parsed as
  * JSON first. An array of arrays gives one record per array. An array of
  * objects gives a header from the first object's keys (or columns) and one
  * record per object, read by those keys; keys only later objects have are not
@@ -240,7 +240,7 @@ export interface ParseResult<Row, Field = string> {
  * object gives fields (or meta.fields, then columns, then the first object's
  * keys) as the header and data as the records; data may be a JSON string, and
  * data whose first item is neither an array nor an object is one record. The
- * input is never modified. Where Papa Parse 5.7.1 fails reading a property,
+ * input is never modified. Where Papa Parse 5.7.2 fails reading a property,
  * the main entry throws a TypeError naming the input part: null or undefined
  * as the input or as a record and, without a header, a record that has no join
  * method with skipEmptyLines 'greedy'.
@@ -269,13 +269,13 @@ export interface UnparseConfig {
   quoteChar?: string;
   /**
    * Written before each quoteChar inside a value; default quoteChar. The
-   * replacement follows String.prototype.replaceAll, as in Papa Parse 5.7.1, so
+   * replacement follows String.prototype.replaceAll, as in Papa Parse 5.7.2, so
    * "$&", "$'", "$`" and "$$" in escapeChar + quoteChar are patterns.
    */
   escapeChar?: string;
   /**
    * A non-empty string without "\r", "\n", '"' or U+FEFF; default ','. (Papa
-   * Parse 5.7.1 also writes with '', which joins quoted values without a
+   * Parse 5.7.2 also writes with '', which joins quoted values without a
    * separator; csvloom/papa keeps that.)
    */
   delimiter?: string;
@@ -288,7 +288,7 @@ export interface UnparseConfig {
    * whose only value is '', null or undefined, with a header a record without
    * own keys; 'greedy' also leaves out records whose values join to
    * whitespace. When the last records are left out, the line break before them
-   * stays, as in Papa Parse 5.7.1.
+   * stays, as in Papa Parse 5.7.2.
    */
   skipEmptyLines?: boolean | 'greedy';
   /** The keys and header for arrays of objects, in order; not empty. */
@@ -320,7 +320,7 @@ export interface UnparseConfig {
 }
 
 /**
- * The csvloom/papa parse config: Papa Parse 5.7.1's option names with the value types
+ * The csvloom/papa parse config: Papa Parse 5.7.2's option names with the value types
  * @types/papaparse 5.5.2 declares for the supported options, and the excluded options only as
  * their inactive values. At run time each value is read as Papa reads it and unknown keys are
  * ignored. The type parameters of @types/papaparse's ParseConfig are accepted and type nothing.
@@ -365,7 +365,7 @@ export interface PapaParseConfig<_T = any, _TInput = undefined> {
 
 /**
  * The csvloom/papa unparse config: @types/papaparse 5.5.2's UnparseConfig.
- * Each value is read as Papa Parse 5.7.1 reads it (a value of another type
+ * Each value is read as Papa Parse 5.7.2 reads it (a value of another type
  * means the default) and unknown keys are ignored.
  * @see https://github.com/baozdemir/csvloom/blob/main/docs/compatibility.md
  */
@@ -397,7 +397,7 @@ export interface PapaParseError {
 
 /**
  * @types/papaparse 5.5.2's ParseMeta, and null for `renamedHeaders`: what Papa
- * Parse 5.7.1 and csvloom/papa return when no header was renamed.
+ * Parse 5.7.2 and csvloom/papa return when no header was renamed.
  */
 export interface PapaParseMeta {
   delimiter: string;

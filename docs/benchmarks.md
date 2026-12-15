@@ -46,6 +46,20 @@ its own. There is no figure across lanes, and none of them claims that csvloom i
 - **Names:** the harness calls csvloom by its implementation id, `csv-engine`, and "candidate" in
   its column headings.
 
+### Papa Parse 5.7.2
+
+Papa Parse 5.7.2 (2026-12-14), released after this campaign, changes three statements of
+`papaparse.js`: an empty delimiter reads as `,`, a `trim()` becomes `trimStart()`, and the
+duplicate-header count. None of them runs on a published case, so 5.7.2 runs the same code as 5.7.1
+on every one of them, and the numbers were not measured again:
+
+- The empty-delimiter statement needs a delimiter of `''`; every case gives its dialect's delimiter.
+- The other two were counted: Papa 5.7.1, with a counter at each statement, parsed the six families
+  at 1 MiB and 32 MiB, with and without a header, with the dialect given as
+  `bench/adapters/papaparse.ts` gives it. Both counters stayed at 0. No family has a duplicate
+  header.
+- The writer (lane W1) is unchanged between the two versions.
+
 ### Lane B: `parse` of a string (B1 arrays, B2 header-keyed objects)
 
 - **Report:** COMPLETE.

@@ -145,9 +145,9 @@ const invalid = (key: string, expected: string) =>
 
 /**
  * The main entry's delimiter rule, for the delimiter option, each delimitersToGuess entry and a
- * delimiter function's result. It rejects what Papa silently reads as ',' ('"', U+FEFF and
- * non-strings), '' (Papa never ends a field there) and "\r" or "\n" inside a delimiter (Papa's
- * two scanning paths disagree on it).
+ * delimiter function's result. It rejects what Papa silently reads as ',' ('"', U+FEFF,
+ * non-strings and, since Papa Parse 5.7.2, '') and "\r" or "\n" inside a delimiter (Papa's two
+ * scanning paths disagree on it).
  */
 function checkDelimiter(value: unknown, key: string): string {
   if (typeof value !== 'string' || value === '' || value === '"' || value === '\ufeff') {
@@ -165,8 +165,8 @@ function checkDelimiter(value: unknown, key: string): string {
  * 2. In both entries, an excluded option that asks for its feature throws UnsupportedFeatureError,
  *    and any value of it other than the inactive one a TypeError.
  * 3. The main entry throws a TypeError naming an option whose value is outside its type;
- *    csvloom/papa applies Papa's coercions, except where Papa never returns or its two parsing
- *    paths disagree, which throws in both.
+ *    csvloom/papa applies Papa's coercions, except where its two parsing paths disagree, which
+ *    throws in both.
  *
  * A key set to undefined counts as omitted.
  */
@@ -332,16 +332,17 @@ function mainParseOptions(values: ReadonlyMap<string, unknown>): ParseOptions {
 
 /**
  * Papa's reading of a delimiter, a delimitersToGuess entry or a delimiter function's result: a
- * non-string or one of BAD_DELIMITERS is ','; '' and "\r" or "\n" inside a longer string throw.
+ * non-string, '' (Papa Parse 5.7.2) or one of BAD_DELIMITERS is ','; "\r" or "\n" inside a longer
+ * string throws.
  */
 function papaDelimiter(value: unknown, key: string): string {
-  if (typeof value !== 'string' || BAD_DELIMITERS.includes(value)) return ',';
+  if (typeof value !== 'string' || value === '' || BAD_DELIMITERS.includes(value)) return ',';
   return checkDelimiter(value, key);
 }
 
 /**
- * Papa Parse 5.7.0's coercions. Throws only where Papa never returns or its two parsing paths
- * disagree; values that make Papa throw are left to throw where it does.
+ * Papa Parse 5.7.2's coercions. Throws only where its two parsing paths disagree; values that make
+ * Papa throw are left to throw where it does.
  */
 function papaParseOptions(values: ReadonlyMap<string, unknown>): ParseOptions {
   // Falsy detects; a function is called by parse.
@@ -404,12 +405,10 @@ function papaParseOptions(values: ReadonlyMap<string, unknown>): ParseOptions {
   if (guesses) {
     const list = guesses as ArrayLike<unknown>;
     const candidates: (string | null)[] = [];
-    // A falsy candidate other than '' is scanned as ',' but never reported.
+    // A falsy candidate, '' included (Papa Parse 5.7.2), is scanned as ',' but never reported.
     for (let i = 0; i < list.length; i++) {
       const candidate = list[i];
-      candidates.push(
-        candidate || candidate === '' ? papaDelimiter(candidate, 'delimitersToGuess') : null,
-      );
+      candidates.push(candidate ? papaDelimiter(candidate, 'delimitersToGuess') : null);
     }
     delimitersToGuess = candidates;
   }
@@ -528,7 +527,10 @@ export function resolveDetailedConfig(
   };
 }
 
-/** Papa.BAD_DELIMITERS: the values Papa Parse 5.7.1 replaces with ',' when given as a delimiter. */
+/**
+ * Papa.BAD_DELIMITERS: the values Papa Parse 5.7.2 replaces with ',' when given as a delimiter.
+ * Its parser also reads '' as ',' (since 5.7.2); its unparse joins values with ''.
+ */
 export const BAD_DELIMITERS: readonly string[] = Object.freeze(['\r', '\n', '"', '\ufeff']);
 
 /** A validated unparse config. */

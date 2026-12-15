@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "csvloom",
-  "description": "CSV parser and writer for JavaScript and TypeScript. csvloom/papa returns what Papa Parse 5.7.1 returns for a string; the main entry (parse, unparse, parseDetailed) is stricter about options; csvloom/stream has parseStream, a streaming parser built on async iterators. Zero dependencies, no eval.",
+  "description": "CSV parser and writer for JavaScript and TypeScript. csvloom/papa returns what Papa Parse 5.7.2 returns for a string; the main entry (parse, unparse, parseDetailed) is stricter about options; csvloom/stream has parseStream, a streaming parser built on async iterators. Zero dependencies, no eval.",
   "folders": ["docs"],
   "rules": [
     "Pick the entry by the job: 'csvloom' has parse, unparse and parseDetailed as named exports only; 'csvloom/papa' (import Papa from 'csvloom/papa') is for existing Papa Parse code; 'csvloom/stream' has parseStream.",

@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, it } from 'vitest';
 
-// Runs Papa Parse's own 5.7.1 test cases against the pinned npm package.
+// Runs Papa Parse's own 5.7.2 test cases against the pinned npm package.
 // The upstream file is written for Mocha: tests may take a `done` callback
 // and call `this.timeout()`. Vitest supports neither, so adapt them here.
 
@@ -41,4 +41,4 @@ const mochaIt = Object.assign(
 );
 
 Object.assign(globalThis, { describe, it: mochaIt });
-createRequire(import.meta.url)('./upstream/papaparse-5.7.1/tests/test-cases.js');
+createRequire(import.meta.url)('./upstream/papaparse-5.7.2/tests/test-cases.js');

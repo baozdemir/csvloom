@@ -22,7 +22,7 @@ import { UNPARSE_FIXTURES } from './fixtures/groups.ts';
 
 // Direct tests for the main entry's unparse. Expected values are
 // written out by hand; tests marked (R) also assert them for the live
-// reference, Papa Parse 5.7.1, which gets its own copy of the input because it
+// reference, Papa Parse 5.7.2, which gets its own copy of the input because it
 // writes into {data} inputs.
 
 const papa = (input: unknown, config?: UnparseConfig) =>
@@ -147,7 +147,7 @@ describe('R13 unparse options', () => {
     both([{ a: 1 }], { header: false }, '1');
     both([['a'], ['b']], { newline: '\n' }, 'a\nb');
     both([{ a: 1, b: 2, c: 3 }], { columns: ['c', 'a'] }, 'c,a\r\n3,1');
-    // Papa Parse 5.7.1: an empty array with columns writes their header.
+    // Papa Parse 5.7.2: an empty array with columns writes their header.
     both([], { columns: ['c', 'a'] }, 'c,a');
     both('[]', { columns: ['c', 'a'] }, 'c,a');
     both([], { columns: ['c', 'a'], header: false }, '');
@@ -173,7 +173,7 @@ describe('R13 unparse options', () => {
     );
     // The line break before left-out last records stays.
     both([['a'], [''], []], { skipEmptyLines: true }, 'a\r\n');
-    // Papa Parse 5.7.1: a record that holds only null or undefined is empty.
+    // Papa Parse 5.7.2: a record that holds only null or undefined is empty.
     for (const [input, expected] of [
       [[[null]], ''],
       [[[1], [undefined]], '1\r\n'],
@@ -203,7 +203,7 @@ describe('R13 unparse options', () => {
     expect(papa(input, { escapeFormulae: true })).toBe('"=1\n2","=HYPERLINK(""x"")\n"');
   });
 
-  it('(R) escapeFormulae tests the string form of arrays, objects, wrappers, functions and symbols, as Papa Parse 5.7.1 does', () => {
+  it('(R) escapeFormulae tests the string form of arrays, objects, wrappers, functions and symbols, as Papa Parse 5.7.2 does', () => {
     const toString = { toString: () => '@SUM(A1)' };
     const fn = Object.assign(() => 0, { toString: () => '=f()' });
     // Input, main entry, csvloom/papa and the reference.
@@ -702,7 +702,7 @@ describe('error messages (D2-l)', () => {
   });
 });
 
-describe('Papa Parse 5.7.1 upstream unparse inputs', () => {
+describe('Papa Parse 5.7.2 upstream unparse inputs', () => {
   interface UpstreamUnparse {
     description: string;
     input: unknown;
@@ -712,7 +712,7 @@ describe('Papa Parse 5.7.1 upstream unparse inputs', () => {
   // As in test/compatibility.test.ts, with this realm's Date, so that the
   // upstream Dates pass Papa's `constructor === Date` test as in its own runs.
   const require = createRequire(import.meta.url);
-  const file = require.resolve('./upstream/papaparse-5.7.1/tests/test-cases.js');
+  const file = require.resolve('./upstream/papaparse-5.7.2/tests/test-cases.js');
   const sandbox: Record<string, unknown> = {
     Date,
     module: { exports: {} },

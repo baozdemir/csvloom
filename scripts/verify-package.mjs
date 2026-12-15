@@ -131,7 +131,7 @@ assert.throws(
   (error) => error.name === 'UnsupportedFeatureError' && !(error instanceof UnsupportedFeatureError),
 );
 // "4 ok": the default import (ESM) and require (CJS) give the frozen Papa object with its seven
-// members only, and its parse returns what papaparse 5.7.1 returns.
+// members only, and its parse returns what papaparse 5.7.2 returns.
 assert.ok(Object.isFrozen(Papa));
 assert.deepEqual(Reflect.ownKeys(Papa).sort(), [
   'BAD_DELIMITERS', 'BYTE_ORDER_MARK', 'RECORD_SEP', 'UNIT_SEP', 'UnsupportedFeatureError', 'parse', 'unparse',

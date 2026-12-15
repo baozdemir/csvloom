@@ -1,7 +1,7 @@
 import Papa from 'papaparse';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-// Characterization of the pinned reference (Papa Parse 5.7.1) for every row of
+// Characterization of the pinned reference (Papa Parse 5.7.2) for every row of
 // the compatibility matrix (docs/compatibility.md). These assertions describe what the reference
 // does, including quirks; where csvloom differs, docs/compatibility.md lists the exception.
 // docs/compatibility.md links each matrix row to its describe block (R01...).

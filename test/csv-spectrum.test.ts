@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 // CSV Spectrum 2.0.0 (npm devDependency, BSD-2-Clause per its package.json; the
 // package ships no license text or copyright notice, so its files are used from
 // node_modules and never copied into this repository). Expected JSON is
-// "standards behavior"; differences from Papa Parse 5.7.1 are listed explicitly.
+// "standards behavior"; differences from Papa Parse 5.7.2 are listed explicitly.
 
 const dir = createRequire(import.meta.url)
   .resolve('csv-spectrum/package.json')
@@ -33,7 +33,7 @@ const LINE_END_RECORD = new Set([
   'simple_crlf',
 ]);
 
-describe('CSV Spectrum 2.0.0 against Papa Parse 5.7.1 (header: true, delimiter: ",")', () => {
+describe('CSV Spectrum 2.0.0 against Papa Parse 5.7.2 (header: true, delimiter: ",")', () => {
   it('has the twelve cases this table lists', () => {
     expect(cases).toHaveLength(12);
   });

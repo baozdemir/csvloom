@@ -1,14 +1,14 @@
-# Papa Parse 5.7.1 upstream test cases
+# Papa Parse 5.7.2 upstream test cases
 
 `tests/test-cases.js` and `LICENSE` are unmodified copies from
-https://github.com/mholt/PapaParse at tag `5.7.1`
-(commit `af9cc5f41d4bb5307f06bbf1380216bf18651b49`, whose parent
-`ce8723fa19e5f80f0169d83d68c5e134deb9d9fa` is the npm package's `gitHead`; the
+https://github.com/mholt/PapaParse at tag `5.7.2`
+(commit `c257ef2b0474e04df8d05392183cd883199e574f`, whose parent
+`7fe53c8c46cf00f7b59db403af4f2a91eaa54dc4` is the npm package's `gitHead`; the
 npm tarball holds the same bytes). Papa Parse is MIT licensed,
 Copyright (c) 2015 Matthew Holt; see `LICENSE`.
 
 SHA256 of `tests/test-cases.js`:
-`37f1f0ae8f5bcbfc4e1b6d022fdae04b9499de33ac4aba72945ad5f26e3bc6d8`
+`b3cb1a0c43f0342cce5db2512707716db59aaddac208395b84bc2b001844deea`
 
 Harness additions (not upstream files):
 

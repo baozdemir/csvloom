@@ -356,7 +356,7 @@ describe('round trip through sepLine', () => {
 });
 
 describe('csvloom/papa ignores bom and sepLine', () => {
-  it('(R) writes what it writes without them, as Papa Parse 5.7.1 does', () => {
+  it('(R) writes what it writes without them, as Papa Parse 5.7.2 does', () => {
     const config = { bom: true, sepLine: true } as PapaUnparseConfig;
     const expected =
       'id,text\r\n0,"a,b"\r\n1,a;b\r\n2,"say ""hi"""\r\n3,"line 1\nline 2"\r\n' +

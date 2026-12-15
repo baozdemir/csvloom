@@ -5,7 +5,7 @@ Issues and pull requests are welcome; a pull request needs tests.
 ## Before you write code
 
 - **A bug:** open an issue with the bug form. It asks for the input, the options, the entry (`csvloom`, `csvloom/papa` or `csvloom/stream`) and the runtime, because those four decide almost every answer.
-- **A difference from Papa Parse 5.7.1** that [docs/compatibility.md](docs/compatibility.md) does not list is a bug. Report the input, the config and both outputs.
+- **A difference from Papa Parse 5.7.2** that [docs/compatibility.md](docs/compatibility.md) does not list is a bug. Report the input, the config and both outputs.
 - **A feature:** open an issue first. The scope is small on purpose. Out of scope today ([docs/compatibility.md](docs/compatibility.md), "Exclusions"): Papa's `step`, `chunk` and `complete` callbacks, a worker mode, downloads, encodings other than UTF-8, XLSX, databases, and a schema language of its own.
 - **A vulnerability:** [SECURITY.md](SECURITY.md), never an issue.
 
@@ -18,7 +18,7 @@ Issues and pull requests are welcome; a pull request needs tests.
 
 ## What a change must keep
 
-1. **The same output as Papa Parse 5.7.1,** except for the named exceptions. The differential tests and Papa's own suites stay green. A new intended difference needs a row in `docs/compatibility.md`, a reason and a test of its own.
+1. **The same output as Papa Parse 5.7.2,** except for the named exceptions. The differential tests and Papa's own suites stay green. A new intended difference needs a row in `docs/compatibility.md`, a reason and a test of its own.
 2. **`parse` and `csvloom/papa` do not change for a feature.** Features are options of `parseDetailed` and `parseStream`.
 3. **No runtime dependency. No `eval`, `new Function` or WebAssembly.** No Node built-in, timer or network call in `src/`. `npm run test:package` checks each.
 4. **A test with every change,** written first and seen to fail. No test is removed or weakened to make a change pass.

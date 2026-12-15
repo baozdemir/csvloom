@@ -45,7 +45,7 @@ afterEach(() => {
 });
 
 const SUBJECTS = [
-  ['papaparse 5.7.1 (reference)', reference],
+  ['papaparse 5.7.2 (reference)', reference],
   ['csvloom/papa', enginePapa],
   ['csvloom main entry', engineMain],
 ] as const;
@@ -133,7 +133,7 @@ describe.each(SUBJECTS)('%s', (_name, s) => {
     else expect(out).toBe('"\'=1\n2","\'+x\r","\'@a\nb",safe');
   });
 
-  it('escapeFormulae: true prefixes arrays and objects whose string form is risky, as Papa Parse 5.7.1 does', () => {
+  it('escapeFormulae: true prefixes arrays and objects whose string form is risky, as Papa Parse 5.7.2 does', () => {
     const out = s.unparse([[['=1+1'], new String('+x'), { toString: () => '@x' }, -5]], {
       escapeFormulae: true,
     });
@@ -220,8 +220,52 @@ describe.each([['csvloom/papa', enginePapa]] as const)('%s only', (_name, s) => 
   });
 });
 
-// P3-a, P3-b and P3-c: Papa never returns, or its fast path (taken when the text has no quote
-// character) and full path disagree; both entries throw a TypeError naming the option.
+// P3-a: an empty delimiter from a function or a delimitersToGuess entry. Papa Parse 5.7.2 reads it
+// as ',' (a delimitersToGuess entry as a falsy candidate: scanned as ',', never reported), and so
+// does csvloom/papa; the main entry rejects it, as it rejects the values Papa reads as ','
+// (D2-k). Papa Parse 5.7.0 looped on such input with a quote until a RangeError.
+describe('P3-a: an empty delimiter from a function or delimitersToGuess', () => {
+  const inputs = ['a,"b",c\nd,e,f', 'a,b,c\nd,e,f', 'a;b\nc;d'];
+  const configs: object[] = [
+    { delimiter: () => '' },
+    { delimitersToGuess: [''] },
+    { delimitersToGuess: ['', ';'] },
+    { delimitersToGuess: [';', ''] },
+  ];
+
+  it('csvloom/papa returns what Papa Parse 5.7.2 returns', () => {
+    for (const input of inputs) {
+      for (const config of configs) {
+        expect(enginePapa.parse(input, config)).toStrictEqual(reference.parse(input, config));
+      }
+    }
+    // The upstream cases' results, stated.
+    expect(enginePapa.parse('a,"b",c\nd,e,f', { delimiter: () => '' })).toMatchObject({
+      data: [
+        ['a', 'b', 'c'],
+        ['d', 'e', 'f'],
+      ],
+      errors: [],
+      meta: { delimiter: ',' },
+    });
+    expect(enginePapa.parse('a,"b",c\nd,e,f', { delimitersToGuess: [''] })).toMatchObject({
+      errors: [{ type: 'Delimiter', code: 'UndetectableDelimiter' }],
+      meta: { delimiter: ',' },
+    });
+  });
+
+  it('the main entry throws a TypeError naming the option', () => {
+    const rejects = (call: () => unknown, option: string) => {
+      expect(call).toThrow(TypeError);
+      expect(call).toThrow(`"${option}"`);
+    };
+    rejects(() => engineMain.parse('a,"b"', { delimiter: () => '' }), 'delimiter');
+    rejects(() => engineMain.parse('a,"b"', { delimitersToGuess: [''] }), 'delimitersToGuess');
+  });
+});
+
+// P3-b and P3-c: Papa's fast path (taken when the text has no quote character) and full path
+// disagree; both entries throw a TypeError naming the option.
 describe.each([
   ['csvloom/papa', enginePapa],
   ['csvloom main entry', engineMain],
@@ -230,11 +274,6 @@ describe.each([
     expect(call).toThrow(TypeError);
     expect(call).toThrow(`"${option}"`);
   };
-
-  it('P3-a: an empty delimiter from a function or delimitersToGuess throws (Papa loops forever on text with a quote, papaparse.js 1588-1596; not executed)', () => {
-    rejects(() => s.parse('a,"b"', { delimiter: () => '' }), 'delimiter');
-    rejects(() => s.parse('a,"b"', { delimitersToGuess: [''] }), 'delimitersToGuess');
-  });
 
   it('(R) P3-b: a negative preview throws (Papa: [] on its fast path, one record on its full path)', () => {
     rejects(() => s.parse('a\nb\nc', { preview: -1 }), 'preview');

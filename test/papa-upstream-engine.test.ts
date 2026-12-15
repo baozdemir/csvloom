@@ -5,7 +5,7 @@ import * as chai from 'chai';
 import { describe, expect, it } from 'vitest';
 import Papa from '../src/papa.ts';
 
-// Runs Papa Parse 5.7.1's own "Parse Tests" and "Unparse Tests", with their own
+// Runs Papa Parse 5.7.2's own "Parse Tests" and "Unparse Tests", with their own
 // assertions, against csvloom/papa: the vendored test-cases.js is compiled in
 // this realm with require('../papaparse.js') resolved to src/papa.ts's default
 // export. The other suites and the tests below are not registered; each is
@@ -62,7 +62,7 @@ const shimIt = Object.assign(
 );
 
 const require = createRequire(import.meta.url);
-const file = require.resolve('./upstream/papaparse-5.7.1/tests/test-cases.js');
+const file = require.resolve('./upstream/papaparse-5.7.2/tests/test-cases.js');
 const upstreamRequire = (id: string): unknown => {
   if (id === 'chai') return chai;
   if (id === '../papaparse.js') return Papa;
@@ -89,9 +89,9 @@ describe('upstream suites and exclusions', () => {
       Object.keys(EXCLUDED_SUITES),
     );
     expect(excludedTests).toStrictEqual(Object.keys(EXCLUDED_TESTS));
-    // The 98 PARSE_TESTS and 3 custom tests, minus the exclusion; the 55 UNPARSE_TESTS.
+    // The 100 PARSE_TESTS and 3 custom tests, minus the exclusion; the 55 UNPARSE_TESTS.
     // "downloadTimeout throws when set to a value not parsable by parseInt"
     // runs and passes: D3's UnsupportedFeatureError names downloadTimeout.
-    expect(registered).toStrictEqual({ 'Parse Tests': 100, 'Unparse Tests': 64 });
+    expect(registered).toStrictEqual({ 'Parse Tests': 102, 'Unparse Tests': 64 });
   });
 });

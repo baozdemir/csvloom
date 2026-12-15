@@ -1,5 +1,5 @@
 name: Bug report
-description: Wrong rows, a wrong error, a crash, or a difference from Papa Parse 5.7.1 that the compatibility matrix does not list
+description: Wrong rows, a wrong error, a crash, or a difference from Papa Parse 5.7.2 that the compatibility matrix does not list
 labels: [bug]
 body:
   - type: markdown
@@ -54,6 +54,6 @@ body:
     id: expected
     attributes:
       label: What you expected
-      description: If Papa Parse 5.7.1 gives another result for the same input and options, paste it here.
+      description: If Papa Parse 5.7.2 gives another result for the same input and options, paste it here.
     validations:
       required: true

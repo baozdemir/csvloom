@@ -7,7 +7,7 @@ import {
 import type { UnparseConfig, UnparseInput } from './types.ts';
 
 /**
- * Writes records as CSV text, as Papa Parse 5.7.1's unparse does (see
+ * Writes records as CSV text, as Papa Parse 5.7.2's unparse does (see
  * UnparseInput and UnparseConfig), but never modifies the input, and
  * escapeFormulae is on by default (Papa's default is off).
  *
@@ -42,7 +42,7 @@ export const excelSemicolon = /* @__PURE__ */ Object.freeze({
   escapeFormulae: true,
 });
 
-// The reads below follow Papa Parse 5.7.1's unparse step by step, so an input outside
+// The reads below follow Papa Parse 5.7.2's unparse step by step, so an input outside
 // UnparseInput gives Papa's result or, in csvloom/papa, Papa's TypeError. The main entry
 // throws a TypeError naming the input part instead.
 
@@ -82,7 +82,7 @@ export function unparseWith(input: unknown, options: UnparseOptions): string {
   }
   if (Array.isArray(value)) {
     const first: unknown = value[0];
-    // Papa Parse 5.7.1: an empty array with columns writes their header.
+    // Papa Parse 5.7.2: an empty array with columns writes their header.
     if (value.length === 0) return serialize(options.columns, value, options);
     if (Array.isArray(first)) return serialize(null, value, options);
     if (typeof first === 'object') {
@@ -153,7 +153,7 @@ function serialize(fieldsGiven: unknown, dataGiven: unknown, options: UnparseOpt
       }
       emptyLine = (record as unknown as unknown[]).join('').trim() === '';
     } else if (skipEmptyLines && !hasHeader && record.length === 1) {
-      // Papa Parse 5.7.1: a record that holds only null or undefined is empty.
+      // Papa Parse 5.7.2: a record that holds only null or undefined is empty.
       const only = record[0];
       emptyLine = missing(only) || (only as Indexed).length === 0;
     }
@@ -220,7 +220,7 @@ function safe(
     needsQuotes = true;
   }
   let strValue = (str as { toString(): string }).toString();
-  // As in Papa Parse 5.7.1, every other value but a number, a bigint or a boolean is tested by
+  // As in Papa Parse 5.7.2, every other value but a number, a bigint or a boolean is tested by
   // its string form: an array, a wrapper, another object, a function or a symbol.
   if (
     escapeFormulae &&

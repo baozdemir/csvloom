@@ -21,7 +21,7 @@ import {
 } from './differential.ts';
 import { PARSE_FIXTURES, type ParseFixture } from './fixtures/groups.ts';
 
-// Differential tests: each csvloom entry against Papa Parse 5.7.1, run live
+// Differential tests: each csvloom entry against Papa Parse 5.7.2, run live
 // on the same input with the same config (comparison rules in
 // test/differential.ts), thrown messages compared exactly.
 
@@ -130,6 +130,11 @@ interface Entry {
   configFor: (config: PapaOptions) => ParseConfig | null;
   /** Upstream cases the entry rejects with a TypeError naming the option. */
   rejected: Readonly<Record<string, string>>;
+  /**
+   * Upstream cases whose config the entry takes but whose delimiter function result it rejects
+   * with a TypeError naming the option, when parse calls the function.
+   */
+  throwing: Readonly<Record<string, string>>;
   /** Upstream cases compared. */
   cases: number;
 }
@@ -141,20 +146,29 @@ const ENTRIES: ReadonlyArray<readonly [string, Entry]> = [
       configFor: (config) => (valuesOk(config) ? mainConfig(config) : null),
       // Values Papa reads silently that the main entry rejects:
       // comments other than a boolean or a string, a delimiter containing a
-      // line break (D2-k, P3-c), a negative skipFirstNLines.
+      // line break (D2-k, P3-c), a negative skipFirstNLines, and an empty
+      // delimiter function result or delimitersToGuess entry (P3-a).
       rejected: {
         'Bad comments value specified': 'comments',
         'Bad delimiter (\\n)': 'delimiter',
+        'Empty string in delimitersToGuess': 'delimitersToGuess',
         'Skip First N number of lines , with header false and skipFirstNLines as negative value':
           'skipFirstNLines',
       },
-      cases: 158,
+      throwing: { 'Callback delimiter returning an empty string': 'delimiter' },
+      cases: 161,
     },
   ],
   // Papa's coercions: every config is passed as given.
   [
     'csvloom/papa',
-    { run: papaParse, configFor: (config) => config as ParseConfig, rejected: {}, cases: 161 },
+    {
+      run: papaParse,
+      configFor: (config) => config as ParseConfig,
+      rejected: {},
+      throwing: {},
+      cases: 165,
+    },
   ],
 ];
 
@@ -289,7 +303,7 @@ describe.each(ENTRIES)('%s', (_name, entry) => {
     });
   });
 
-  describe('Papa Parse 5.7.1 upstream test inputs', () => {
+  describe('Papa Parse 5.7.2 upstream test inputs', () => {
     interface UpstreamTest {
       description: string;
       input: unknown;
@@ -299,7 +313,7 @@ describe.each(ENTRIES)('%s', (_name, entry) => {
     // The vendored upstream file declares its cases as top-level vars; evaluating it
     // with no-op describe/it exposes them without running its assertions.
     const require = createRequire(import.meta.url);
-    const file = require.resolve('./upstream/papaparse-5.7.1/tests/test-cases.js');
+    const file = require.resolve('./upstream/papaparse-5.7.2/tests/test-cases.js');
     const sandbox: Record<string, unknown> = {
       module: { exports: {} },
       require: (id: string) => {
@@ -354,7 +368,7 @@ describe.each(ENTRIES)('%s', (_name, entry) => {
     const EXCLUDED_COUNT = 7;
 
     it('found the upstream cases', () => {
-      expect(all).toHaveLength(168);
+      expect(all).toHaveLength(172);
       expect(cases).toHaveLength(entry.cases);
       expect(rejected.map(([name]) => name)).toStrictEqual(Object.keys(entry.rejected));
       expect(excluded).toHaveLength(EXCLUDED_COUNT);
@@ -381,7 +395,14 @@ describe.each(ENTRIES)('%s', (_name, entry) => {
       });
     }
 
-    it.each(cases)('%s', (_name, c) => {
+    it.each(cases)('%s', (name, c) => {
+      const option = entry.throwing[name];
+      if (option !== undefined) {
+        const call = () => run(c.input, c.config);
+        expect(call).toThrow(TypeError);
+        expect(call).toThrow(`"${option}"`);
+        return;
+      }
       const result = compare(c, run);
       // The one upstream __proto__ case is exception D2-c.
       if (c.input.startsWith('__proto__')) expect(result).toBe('D2-c');

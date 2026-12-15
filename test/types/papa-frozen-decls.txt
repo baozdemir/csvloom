@@ -28,7 +28,7 @@ export { BAD_DELIMITERS, UnsupportedFeatureError };
 /** The type names of @types/papaparse 5.5.2 that have a meaning in csvloom/papa. */
 export type { PapaParseConfig as ParseConfig, PapaParseError as ParseError, PapaParseMeta as ParseMeta, PapaParseResult as ParseResult, PapaUnparseConfig as UnparseConfig, };
 /**
- * Papa Parse 5.7.1's parse of a string: the config is read with Papa's coercions and unknown keys
+ * Papa Parse 5.7.2's parse of a string: the config is read with Papa's coercions and unknown keys
  * are ignored. A feature csvloom leaves out, such as a worker, a download, a callback or a File,
  * Blob or stream input, throws UnsupportedFeatureError; the other differences are listed in the
  * compatibility guide.
@@ -48,7 +48,7 @@ export type { PapaParseConfig as ParseConfig, PapaParseError as ParseError, Papa
  */
 export declare function parse<T>(input: string, config?: PapaParseConfig<T>): PapaParseResult<T>;
 /**
- * Papa Parse 5.7.1's unparse, its config read as Papa reads it. The differences are listed in the
+ * Papa Parse 5.7.2's unparse, its config read as Papa reads it. The differences are listed in the
  * compatibility guide.
  * @see https://github.com/baozdemir/csvloom/blob/main/docs/compatibility.md
  */
@@ -85,7 +85,7 @@ export { BAD_DELIMITERS, UnsupportedFeatureError };
 /** The type names of @types/papaparse 5.5.2 that have a meaning in csvloom/papa. */
 export type { PapaParseConfig as ParseConfig, PapaParseError as ParseError, PapaParseMeta as ParseMeta, PapaParseResult as ParseResult, PapaUnparseConfig as UnparseConfig, };
 /**
- * Papa Parse 5.7.1's parse of a string: the config is read with Papa's coercions and unknown keys
+ * Papa Parse 5.7.2's parse of a string: the config is read with Papa's coercions and unknown keys
  * are ignored. A feature csvloom leaves out, such as a worker, a download, a callback or a File,
  * Blob or stream input, throws UnsupportedFeatureError; the other differences are listed in the
  * compatibility guide.
@@ -105,13 +105,16 @@ export type { PapaParseConfig as ParseConfig, PapaParseError as ParseError, Papa
  */
 export declare function parse<T>(input: string, config?: PapaParseConfig<T>): PapaParseResult<T>;
 /**
- * Papa Parse 5.7.1's unparse, its config read as Papa reads it. The differences are listed in the
+ * Papa Parse 5.7.2's unparse, its config read as Papa reads it. The differences are listed in the
  * compatibility guide.
  * @see https://github.com/baozdemir/csvloom/blob/main/docs/compatibility.md
  */
 export declare function unparse(input: unknown, config?: PapaUnparseConfig): string;
 // ==== options.d.ts BAD_DELIMITERS
-/** Papa.BAD_DELIMITERS: the values Papa Parse 5.7.1 replaces with ',' when given as a delimiter. */
+/**
+ * Papa.BAD_DELIMITERS: the values Papa Parse 5.7.2 replaces with ',' when given as a delimiter.
+ * Its parser also reads '' as ',' (since 5.7.2); its unparse joins values with ''.
+ */
 export declare const BAD_DELIMITERS: readonly string[];
 // ==== types.d.ts DelimiterError
 /** Delimiter detection failed and ',' was used; listed after quote errors. */
@@ -138,7 +141,7 @@ export type HeaderRow<V> = Record<string, V | V[]>;
 export type Newline = '\n' | '\r\n' | '\r';
 // ==== types.d.ts PapaParseConfig
 /**
- * The csvloom/papa parse config: Papa Parse 5.7.1's option names with the value types
+ * The csvloom/papa parse config: Papa Parse 5.7.2's option names with the value types
  * @types/papaparse 5.5.2 declares for the supported options, and the excluded options only as
  * their inactive values. At run time each value is read as Papa reads it and unknown keys are
  * ignored. The type parameters of @types/papaparse's ParseConfig are accepted and type nothing.
@@ -193,7 +196,7 @@ export interface PapaParseError {
 // ==== types.d.ts PapaParseMeta
 /**
  * @types/papaparse 5.5.2's ParseMeta, and null for `renamedHeaders`: what Papa
- * Parse 5.7.1 and csvloom/papa return when no header was renamed.
+ * Parse 5.7.2 and csvloom/papa return when no header was renamed.
  */
 export interface PapaParseMeta {
     delimiter: string;
@@ -214,7 +217,7 @@ export interface PapaParseResult<T> {
 // ==== types.d.ts PapaUnparseConfig
 /**
  * The csvloom/papa unparse config: @types/papaparse 5.5.2's UnparseConfig.
- * Each value is read as Papa Parse 5.7.1 reads it (a value of another type
+ * Each value is read as Papa Parse 5.7.2 reads it (a value of another type
  * means the default) and unknown keys are ignored.
  * @see https://github.com/baozdemir/csvloom/blob/main/docs/compatibility.md
  */

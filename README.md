@@ -25,7 +25,7 @@
   <a href="#documentation">Docs</a>
 </p>
 
-csvloom parses and writes CSV in Node, Deno, Bun, browsers and edge runtimes. For a string, it returns what Papa Parse 5.7.1 returns: the same rows, errors and `meta`, with every intended difference [listed](docs/compatibility.md). Moving such code over takes one changed import.
+csvloom parses and writes CSV in Node, Deno, Bun, browsers and edge runtimes. For a string, it returns what Papa Parse 5.7.2 returns: the same rows, errors and `meta`, with every intended difference [listed](docs/compatibility.md). Moving such code over takes one changed import.
 
 On top of that, it streams with async iterators, reports errors with line and column, repairs broken rows, and escapes spreadsheet formulas when it writes. Zero dependencies, no `eval`, types included.
 
@@ -313,7 +313,7 @@ console.log(JSON.stringify(Papa.unparse(parsed.data, { quotes: true, newline: '\
 "\"sku\",\"qty\",\"price\"\n\"A-1\",\"2\",\"9.5\"\n\"B-7\",,\"12\""
 ```
 
-`csvloom/papa` reads a config as Papa Parse 5.7.1 reads it, coercions and ignored keys included. The same file with its import changed back to `papaparse` prints the same output, and a test runs both.
+`csvloom/papa` reads a config as Papa Parse 5.7.2 reads it, coercions and ignored keys included. The same file with its import changed back to `papaparse` prints the same output, and a test runs both.
 
 Files, URLs, `step`, `complete` and workers need a rewrite with `parseStream`. Each of them throws `UnsupportedFeatureError`; none is silently ignored.
 
@@ -321,7 +321,7 @@ Files, URLs, `step`, `complete` and workers need a rewrite with `parseStream`. E
 
 ### How compatibility is tested
 
-- Papa's own "Parse Tests" and "Unparse Tests" run against `csvloom/papa` with their own assertions: 100 and 64 tests, all passing. Four suites and one test are left out by name, because they test the callbacks, workers, downloads, `File` input and Papa's internal `Parser` class.
+- Papa's own "Parse Tests" and "Unparse Tests" run against `csvloom/papa` with their own assertions: 102 and 64 tests, all passing. Four suites and one test are left out by name, because they test the callbacks, workers, downloads, `File` input and Papa's internal `Parser` class.
 - A differential test compares both entries with Papa itself on Papa's test inputs, on CSV Spectrum and on generated inputs with up to three options combined.
 - Every intended difference has an id, a reason and a test in [docs/compatibility.md](docs/compatibility.md). For example, a config object is never modified (D2-a), and a column named `__proto__` is kept as an ordinary property (D2-c).
 - The main entry `csvloom` is stricter than Papa: an unknown option or a value of the wrong type throws a `TypeError`, and `unparse` escapes formulas by default. `csvloom/papa` does neither.
@@ -334,7 +334,7 @@ Files, URLs, `step`, `complete` and workers need a rewrite with `parseStream`. E
 
 csvloom's published numbers come from one benchmark campaign in three lanes: `parse`, `parseStream` and `unparse`. Each ratio is the other library's time divided by csvloom's, so above 1 means csvloom is faster.
 
-The conditions: Node 26.13.1 at V8's default settings, Papa Parse 5.7.1, one Google Cloud c3-standard-8 machine per lane, 20 processes per library and case, 95% bootstrap intervals, release 0.1.0's code, 2026-11-18.
+The conditions: Node 26.13.1 at V8's default settings, Papa Parse 5.7.1, one Google Cloud c3-standard-8 machine per lane, 20 processes per library and case, 95% bootstrap intervals, release 0.1.0's code, 2026-11-18. Papa Parse 5.7.2, released after the campaign, runs the same code as 5.7.1 on all of these cases ([why](docs/benchmarks.md#papa-parse-572)).
 
 - **`parse` of a string:** 2.596 [2.590, 2.605] against Papa Parse over 24 cases, and faster on every one of them, from 1.101 to 7.530. Against the fastest other parser of each case: 1.142 [1.139, 1.145] on average, and ahead on 15 of the 24.
 - **Small inputs:** faster than Papa Parse on all 16 cases of 1 KiB and 64 KiB, from 3.347 to 5.529.
@@ -420,7 +420,7 @@ Use `parseStream` with `maxRecordLength`, `delimiter` and `newline`. `maxRecordL
 - [Migrating from Papa Parse](docs/migrating-from-papaparse.md): what one import changes, and what needs a rewrite.
 - [Streaming](docs/streaming.md): `parseStream`, recipe by recipe.
 - [Features](docs/features.md): detection, positions, repair, Excel output, validation and formula escaping.
-- [Compatibility](docs/compatibility.md): every difference from Papa Parse 5.7.1, and the support matrix.
+- [Compatibility](docs/compatibility.md): every difference from Papa Parse 5.7.2, and the support matrix.
 - [Benchmarks](docs/benchmarks.md): the published numbers, every case, the method and how to reproduce them.
 - [llms.txt](llms.txt): the essentials, in the form coding assistants read.
 - [Changelog](CHANGELOG.md).

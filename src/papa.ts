@@ -32,7 +32,7 @@ export type {
 };
 
 /**
- * Papa Parse 5.7.1's parse of a string: the config is read with Papa's coercions and unknown keys
+ * Papa Parse 5.7.2's parse of a string: the config is read with Papa's coercions and unknown keys
  * are ignored. A feature csvloom leaves out, such as a worker, a download, a callback or a File,
  * Blob or stream input, throws UnsupportedFeatureError; the other differences are listed in the
  * compatibility guide.
@@ -57,7 +57,7 @@ export function parse<T>(input: string, config?: PapaParseConfig<T>): PapaParseR
 }
 
 /**
- * Papa Parse 5.7.1's unparse, its config read as Papa reads it. The differences are listed in the
+ * Papa Parse 5.7.2's unparse, its config read as Papa reads it. The differences are listed in the
  * compatibility guide.
  * @see https://github.com/baozdemir/csvloom/blob/main/docs/compatibility.md
  */

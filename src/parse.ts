@@ -27,7 +27,7 @@ export type FieldConverter = (field: unknown, value: string) => unknown;
  * Parses CSV text that is already in memory. Exactly one leading U+FEFF is an
  * encoding marker and is removed; with header, so is one at the start of each
  * header cell; every other U+FEFF is data. A line break at the end of the input
- * yields a final [''] record, as in Papa Parse 5.7.1. An omitted delimiter or
+ * yields a final [''] record, as in Papa Parse 5.7.2. An omitted delimiter or
  * newline is detected as Papa detects it.
  *
  * @example

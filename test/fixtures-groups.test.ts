@@ -25,7 +25,7 @@ function configFor(f: ParseFixture): Papa.ParseConfig<unknown> {
   };
 }
 
-describe('grouped parse fixtures against Papa Parse 5.7.1', () => {
+describe('grouped parse fixtures against Papa Parse 5.7.2', () => {
   it.each(PARSE_FIXTURES.map((f) => [`${f.group} / ${f.id}`, f] as const))('%s', (_name, f) => {
     // Duplicate-header console.warn is an exception (test/papa-deviations.test.ts).
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
@@ -50,7 +50,7 @@ describe('grouped parse fixtures against Papa Parse 5.7.1', () => {
   });
 });
 
-describe('grouped unparse fixtures against Papa Parse 5.7.1', () => {
+describe('grouped unparse fixtures against Papa Parse 5.7.2', () => {
   it.each(UNPARSE_FIXTURES.map((f) => [f.id, f] as const))('%s', (_name, f) => {
     expect(Papa.unparse(f.input as unknown[][], f.config)).toBe(f.expected);
   });

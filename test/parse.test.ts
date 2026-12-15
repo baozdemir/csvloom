@@ -7,7 +7,7 @@ import type { HeaderRow, ParseConfig, ParseError } from '../src/types.ts';
 import { difference, papaConfig } from './differential.ts';
 
 // Direct tests for parse (src/parse.ts). Expected values are written out by hand; agreement with
-// Papa Parse 5.7.1 is checked separately in test/compatibility.test.ts. Tests marked (R) take
+// Papa Parse 5.7.2 is checked separately in test/compatibility.test.ts. Tests marked (R) take
 // their values from Papa Parse's source and also assert them for the live reference.
 
 const LF = { delimiter: ',', newline: '\n' } as const satisfies ParseConfig;
@@ -755,7 +755,7 @@ describe('newline and delimiter detection', () => {
 
   it('rejects delimitersToGuess values outside the delimiter rules (D2-k, P3-a)', () => {
     const calls = [
-      // P3-a: an empty candidate, on which Papa's search never advances.
+      // P3-a: an empty candidate, which Papa Parse 5.7.2 reads as ','.
       () => parse('a', { delimitersToGuess: [''] }),
       () => parse('a', { delimitersToGuess: ['"'] }),
       () => parse('a', { delimitersToGuess: [';\n'] }),
@@ -2173,11 +2173,8 @@ describe('error messages (D2-l)', () => {
     expectTypeError(() => parse(input as string, config as ParseConfig), message);
   });
 
-  // The D3, P3-a and P3-c messages, the same in both entries.
-  const BOTH: ReadonlyArray<readonly [string, Record<string, unknown>, string]> = [
-    ['worker 1 (D3)', { worker: 1 }, 'Parse option "worker" must be false'],
-    ['encoding 5 (D3)', { encoding: 5 }, 'Parse option "encoding" must be ""'],
-    ["chunkSize 'x' (D3)", { chunkSize: 'x' }, 'Parse option "chunkSize" must be omitted'],
+  // P3-a: the main entry's messages; csvloom/papa reads '' as ',', as Papa Parse 5.7.2 does.
+  const EMPTY_DELIMITER: ReadonlyArray<readonly [string, Record<string, unknown>, string]> = [
     [
       "a delimiter function returning '' (P3-a)",
       { delimiter: () => '' },
@@ -2188,6 +2185,17 @@ describe('error messages (D2-l)', () => {
       { delimitersToGuess: [''] },
       `Parse option "delimitersToGuess" must be ${DELIMITER}`,
     ],
+  ];
+  it.each(EMPTY_DELIMITER)('main entry: %s', (_label, config, message) => {
+    expectTypeError(() => parse('a', config as ParseConfig), message);
+    expect(() => papaEntry.parse('a', config)).not.toThrow();
+  });
+
+  // The D3 and P3-c messages, the same in both entries.
+  const BOTH: ReadonlyArray<readonly [string, Record<string, unknown>, string]> = [
+    ['worker 1 (D3)', { worker: 1 }, 'Parse option "worker" must be false'],
+    ['encoding 5 (D3)', { encoding: 5 }, 'Parse option "encoding" must be ""'],
+    ["chunkSize 'x' (D3)", { chunkSize: 'x' }, 'Parse option "chunkSize" must be omitted'],
     [
       'a delimiter with a line break (P3-c)',
       { delimiter: ',\n' },
